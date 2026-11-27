@@ -6,23 +6,24 @@ This document records the empirical test outputs, automated test executions, and
 
 ## 1. Backend Spring Boot Test Suite (Maven)
 
-- **Command:** `mvn test`
-- **Java Version:** Java 21 (Eclipse Adoptium OpenJDK 21.0.8)
+- **Command:** `mvn -f backend/pom.xml test`
+- **Java Version:** Java 21 (Eclipse Adoptium OpenJDK 21.0.12)
 - **Framework:** Spring Boot 3.3.5 / Spring Security / JUnit 5 / Mockito
-- **Execution Duration:** 45.127 seconds
-- **Result:** **PASS (40 / 40 Tests Successful, 0 Failures, 0 Errors, 0 Skipped)**
+- **Execution Duration:** 25.894 seconds
+- **Result:** **PASS (44 / 44 Tests Successful, 0 Failures, 0 Errors, 0 Skipped)**
 
 ### Test Class Summary
 | Test Class | Tests Run | Failures | Errors | Skipped | Status |
 |---|:---:|:---:|:---:|:---:|:---:|
-| `com.medicore.AuthServiceTest` | 6 | 0 | 0 | 0 | **PASS** |
+| `com.medicore.AuthServiceTest` | 15 | 0 | 0 | 0 | **PASS** |
+| `com.medicore.SecurityRbacTest` | 16 | 0 | 0 | 0 | **PASS** |
 | `com.medicore.ProductServiceTest` | 7 | 0 | 0 | 0 | **PASS** |
 | `com.medicore.SaleServiceTest` | 8 | 0 | 0 | 0 | **PASS** |
 | `com.medicore.CustomerServiceTest` | 5 | 0 | 0 | 0 | **PASS** |
 | `com.medicore.ReportServiceTest` | 6 | 0 | 0 | 0 | **PASS** |
 | `com.medicore.SupplierServiceTest` | 4 | 0 | 0 | 0 | **PASS** |
 | `com.medicore.MedicoreApplicationTests` | 4 | 0 | 0 | 0 | **PASS** |
-| **TOTAL** | **40** | **0** | **0** | **0** | **PASS** |
+| **TOTAL** | **44** | **0** | **0** | **0** | **PASS** |
 
 ### Key Security Assertions Verified
 1. `AuthServiceTest.login_Success_Admin`: Valid credentials authenticate and return valid JWT with `ROLE_ADMIN`.
@@ -122,3 +123,4 @@ Roundtrip Match: 100% BIT-FOR-BIT IDENTICAL
    -> Response: HTTP 200 OK {"status":"UP"}
 8. Rollback Status: PASSED (System fully recovered in 18 seconds).
 ```
+
