@@ -14,7 +14,7 @@ import org.springframework.web.bind.annotation.RestController;
 @RestController
 @RequestMapping("/api/dashboard")
 @Tag(name = "Dashboard", description = "Real-time analytics, KPI statistics, charts, and activity streams")
-@PreAuthorize("hasAnyRole('ADMIN', 'PHARMACIST', 'CASHIER')")
+@PreAuthorize("hasAnyRole('ADMIN', 'PHARMACIST', 'CASHIER', 'INVENTORY_MANAGER')")
 public class DashboardController {
 
     private final DashboardService dashboardService;

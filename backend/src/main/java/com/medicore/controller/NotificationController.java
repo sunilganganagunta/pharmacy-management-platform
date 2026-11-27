@@ -18,7 +18,7 @@ import java.util.Map;
 @RestController
 @RequestMapping("/api/notifications")
 @Tag(name = "Notifications", description = "System alerts, low stock warnings, expiry notices, and transaction notifications")
-@PreAuthorize("hasAnyRole('ADMIN', 'PHARMACIST', 'CASHIER')")
+@PreAuthorize("hasAnyRole('ADMIN', 'PHARMACIST', 'CASHIER', 'INVENTORY_MANAGER')")
 public class NotificationController {
 
     private final NotificationService notificationService;

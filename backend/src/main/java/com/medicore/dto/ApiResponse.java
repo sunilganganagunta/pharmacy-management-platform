@@ -6,7 +6,7 @@ public class ApiResponse<T> {
     private boolean success;
     private String message;
     private T data;
-    private Instant timestamp = Instant.now();
+    private String timestamp = Instant.now().toString();
 
     public ApiResponse() {}
 
@@ -14,7 +14,7 @@ public class ApiResponse<T> {
         this.success = success;
         this.message = message;
         this.data = data;
-        this.timestamp = Instant.now();
+        this.timestamp = Instant.now().toString();
     }
 
     public static <T> ApiResponse<T> success(String message, T data) {
@@ -38,7 +38,7 @@ public class ApiResponse<T> {
     public T getData() { return data; }
     public void setData(T data) { this.data = data; }
 
-    public Instant getTimestamp() { return timestamp; }
-    public void setTimestamp(Instant timestamp) { this.timestamp = timestamp; }
+    public String getTimestamp() { return timestamp; }
+    public void setTimestamp(String timestamp) { this.timestamp = timestamp; }
 }
 
