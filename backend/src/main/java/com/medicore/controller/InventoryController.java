@@ -19,7 +19,7 @@ import java.util.List;
 @RestController
 @RequestMapping("/api/inventory")
 @Tag(name = "Inventory", description = "Stock adjustments, real-time stock levels, and audit logs")
-@PreAuthorize("hasAnyRole('ADMIN', 'PHARMACIST')")
+@PreAuthorize("hasAnyRole('ADMIN', 'PHARMACIST', 'INVENTORY_MANAGER')")
 public class InventoryController {
 
     private final InventoryService inventoryService;

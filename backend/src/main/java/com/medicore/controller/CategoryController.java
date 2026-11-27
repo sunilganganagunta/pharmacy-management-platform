@@ -25,7 +25,7 @@ public class CategoryController {
     }
 
     @GetMapping
-    @PreAuthorize("hasAnyRole('ADMIN', 'PHARMACIST', 'CASHIER')")
+    @PreAuthorize("hasAnyRole('ADMIN', 'PHARMACIST', 'CASHIER', 'INVENTORY_MANAGER')")
     @Operation(summary = "Get all medicine categories")
     public ResponseEntity<ApiResponse<List<CategoryDto>>> getAllCategories() {
         List<CategoryDto> list = categoryRepository.findAll().stream()
@@ -35,7 +35,7 @@ public class CategoryController {
     }
 
     @PostMapping
-    @PreAuthorize("hasAnyRole('ADMIN', 'PHARMACIST')")
+    @PreAuthorize("hasAnyRole('ADMIN', 'PHARMACIST', 'INVENTORY_MANAGER')")
     @Operation(summary = "Create a new medicine category")
     public ResponseEntity<ApiResponse<CategoryDto>> createCategory(@Valid @RequestBody CategoryDto dto) {
         MedicineCategory cat = new MedicineCategory(dto.getName(), dto.getDescription());

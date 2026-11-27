@@ -40,6 +40,9 @@ const Login = () => {
     } else if (userType === 'CASHIER') {
       setUsername('cashier@medicore.com');
       setPassword('Cashier@123');
+    } else if (userType === 'INVENTORY_MANAGER') {
+      setUsername('inventory@medicore.com');
+      setPassword('Inventory@123');
     } else {
       setUsername('pharmacist@medicore.com');
       setPassword('Pharmacist@123');
@@ -128,19 +131,19 @@ const Login = () => {
               <ShieldCheck className="h-4 w-4 text-brand-600 dark:text-brand-400" />
               <span>One-Click Demo Credentials:</span>
             </div>
-            <div className="grid grid-cols-3 gap-2">
+            <div className="grid grid-cols-2 sm:grid-cols-4 gap-2">
               <button
                 type="button"
                 onClick={() => handleQuickLogin('ADMIN')}
-                className="flex flex-col items-start rounded-xl border border-slate-200 bg-white p-2.5 text-left text-xs hover:border-brand-500 hover:bg-brand-50 dark:border-slate-700 dark:bg-slate-800 dark:hover:border-brand-500 dark:hover:bg-slate-800/80 transition"
+                className="flex flex-col items-start rounded-xl border border-slate-200 bg-white p-2 text-left text-xs hover:border-brand-500 hover:bg-brand-50 dark:border-slate-700 dark:bg-slate-800 dark:hover:border-brand-500 dark:hover:bg-slate-800/80 transition"
               >
                 <span className="font-semibold text-slate-900 dark:text-white">Admin</span>
-                <span className="text-[10px] text-slate-400 truncate w-full">admin@medicore</span>
+                <span className="text-[10px] text-slate-400 truncate w-full">admin@...</span>
               </button>
               <button
                 type="button"
                 onClick={() => handleQuickLogin('PHARMACIST')}
-                className="flex flex-col items-start rounded-xl border border-slate-200 bg-white p-2.5 text-left text-xs hover:border-brand-500 hover:bg-brand-50 dark:border-slate-700 dark:bg-slate-800 dark:hover:border-brand-500 dark:hover:bg-slate-800/80 transition"
+                className="flex flex-col items-start rounded-xl border border-slate-200 bg-white p-2 text-left text-xs hover:border-brand-500 hover:bg-brand-50 dark:border-slate-700 dark:bg-slate-800 dark:hover:border-brand-500 dark:hover:bg-slate-800/80 transition"
               >
                 <span className="font-semibold text-slate-900 dark:text-white">Pharmacist</span>
                 <span className="text-[10px] text-slate-400 truncate w-full">pharmacist@...</span>
@@ -148,10 +151,18 @@ const Login = () => {
               <button
                 type="button"
                 onClick={() => handleQuickLogin('CASHIER')}
-                className="flex flex-col items-start rounded-xl border border-slate-200 bg-white p-2.5 text-left text-xs hover:border-brand-500 hover:bg-brand-50 dark:border-slate-700 dark:bg-slate-800 dark:hover:border-brand-500 dark:hover:bg-slate-800/80 transition"
+                className="flex flex-col items-start rounded-xl border border-slate-200 bg-white p-2 text-left text-xs hover:border-brand-500 hover:bg-brand-50 dark:border-slate-700 dark:bg-slate-800 dark:hover:border-brand-500 dark:hover:bg-slate-800/80 transition"
               >
                 <span className="font-semibold text-slate-900 dark:text-white">Cashier</span>
-                <span className="text-[10px] text-slate-400 truncate w-full">cashier@medicore</span>
+                <span className="text-[10px] text-slate-400 truncate w-full">cashier@...</span>
+              </button>
+              <button
+                type="button"
+                onClick={() => handleQuickLogin('INVENTORY_MANAGER')}
+                className="flex flex-col items-start rounded-xl border border-slate-200 bg-white p-2 text-left text-xs hover:border-brand-500 hover:bg-brand-50 dark:border-slate-700 dark:bg-slate-800 dark:hover:border-brand-500 dark:hover:bg-slate-800/80 transition"
+              >
+                <span className="font-semibold text-slate-900 dark:text-white">Inventory</span>
+                <span className="text-[10px] text-slate-400 truncate w-full">inventory@...</span>
               </button>
             </div>
           </div>

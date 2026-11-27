@@ -19,7 +19,7 @@ import java.util.Map;
 
 @RestController
 @RequestMapping("/api/purchases")
-@PreAuthorize("hasAnyRole('ADMIN', 'PHARMACIST')")
+@PreAuthorize("hasAnyRole('ADMIN', 'PHARMACIST', 'INVENTORY_MANAGER')")
 @Tag(name = "Purchases", description = "Purchase order generation, supplier procurement, and inventory receiving")
 public class PurchaseController {
 

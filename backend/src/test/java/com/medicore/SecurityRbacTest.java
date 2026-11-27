@@ -214,5 +214,39 @@ class SecurityRbacTest {
         assertEquals(200, response.getStatusCode().value());
         verify(supplierService, times(1)).deleteSupplier(1L);
     }
+
+    // ========================================================
+    // SEC-03: Inventory Manager Role RBAC Boundary Tests
+    // ========================================================
+
+    @Test
+    @WithMockUser(username = "inventory_user", roles = {"INVENTORY_MANAGER"})
+    @DisplayName("SEC-03: INVENTORY_MANAGER can adjust stock and view inventory")
+    void testInventoryManagerCanAdjustStock() {
+        StockAdjustmentDto dto = new StockAdjustmentDto();
+        dto.setMedicineId(1L);
+        dto.setQuantity(20);
+        when(inventoryService.adjustStock(any(StockAdjustmentDto.class))).thenReturn(null);
+
+        ResponseEntity<ApiResponse<com.medicore.dto.InventoryTransactionDto>> response = inventoryController.adjustStock(dto);
+        assertNotNull(response);
+        assertEquals(200, response.getStatusCode().value());
+    }
+
+    @Test
+    @WithMockUser(username = "inventory_user", roles = {"INVENTORY_MANAGER"})
+    @DisplayName("SEC-03: INVENTORY_MANAGER must be BLOCKED from deleting medicines (Admin only)")
+    void testInventoryManagerBlockedFromMedicineDeletion() {
+        assertThrows(AccessDeniedException.class, () -> medicineController.deleteMedicine(1L),
+                "Only ADMIN should have permission to delete medicines");
+    }
+
+    @Test
+    @WithMockUser(username = "inventory_user", roles = {"INVENTORY_MANAGER"})
+    @DisplayName("SEC-03: INVENTORY_MANAGER must be BLOCKED from deleting customers (Admin only)")
+    void testInventoryManagerBlockedFromCustomerDeletion() {
+        assertThrows(AccessDeniedException.class, () -> customerController.deleteCustomer(1L),
+                "Only ADMIN should have permission to delete customers");
+    }
 }
 

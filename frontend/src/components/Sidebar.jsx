@@ -19,15 +19,15 @@ const Sidebar = ({ isOpen, onClose }) => {
   const { user, isAdmin } = useAuth();
 
   const allNavItems = [
-    { name: 'Dashboard', path: '/', icon: LayoutDashboard, roles: ['ADMIN', 'PHARMACIST', 'CASHIER'] },
+    { name: 'Dashboard', path: '/', icon: LayoutDashboard, roles: ['ADMIN', 'PHARMACIST', 'CASHIER', 'INVENTORY_MANAGER'] },
     { name: 'POS & Billing', path: '/pos', icon: ShoppingCart, roles: ['ADMIN', 'PHARMACIST', 'CASHIER'] },
-    { name: 'Medicines', path: '/medicines', icon: Pill, roles: ['ADMIN', 'PHARMACIST', 'CASHIER'] },
-    { name: 'Inventory', path: '/inventory', icon: Package, roles: ['ADMIN', 'PHARMACIST'] },
-    { name: 'Purchase Orders', path: '/purchases', icon: Truck, roles: ['ADMIN', 'PHARMACIST'] },
-    { name: 'Suppliers', path: '/suppliers', icon: Building2, roles: ['ADMIN', 'PHARMACIST'] },
+    { name: 'Medicines', path: '/medicines', icon: Pill, roles: ['ADMIN', 'PHARMACIST', 'CASHIER', 'INVENTORY_MANAGER'] },
+    { name: 'Inventory', path: '/inventory', icon: Package, roles: ['ADMIN', 'PHARMACIST', 'INVENTORY_MANAGER'] },
+    { name: 'Purchase Orders', path: '/purchases', icon: Truck, roles: ['ADMIN', 'PHARMACIST', 'INVENTORY_MANAGER'] },
+    { name: 'Suppliers', path: '/suppliers', icon: Building2, roles: ['ADMIN', 'PHARMACIST', 'INVENTORY_MANAGER'] },
     { name: 'Customers', path: '/customers', icon: Users, roles: ['ADMIN', 'PHARMACIST', 'CASHIER'] },
-    { name: 'Reports & Analytics', path: '/reports', icon: BarChart3, roles: ['ADMIN', 'PHARMACIST'] },
-    { name: 'Alert Center', path: '/notifications', icon: Bell, roles: ['ADMIN', 'PHARMACIST', 'CASHIER'] },
+    { name: 'Reports & Analytics', path: '/reports', icon: BarChart3, roles: ['ADMIN', 'PHARMACIST', 'INVENTORY_MANAGER'] },
+    { name: 'Alert Center', path: '/notifications', icon: Bell, roles: ['ADMIN', 'PHARMACIST', 'CASHIER', 'INVENTORY_MANAGER'] },
   ];
 
   const userRole = user?.role || 'PHARMACIST';

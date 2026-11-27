@@ -262,6 +262,18 @@ class AuthServiceTest {
     }
 
     @Test
+    @DisplayName("Inventory Manager login succeeds with configured Inventory@123 password")
+    void testInventoryManagerLoginSuccess() {
+        AuthRequest request = new AuthRequest("inventory@medicore.com", "Inventory@123");
+        AuthResponse response = authService.authenticateUser(request);
+
+        assertNotNull(response);
+        assertNotNull(response.getToken());
+        assertEquals("inventory", response.getUsername());
+        assertEquals("INVENTORY_MANAGER", response.getRole());
+    }
+
+    @Test
     @DisplayName("Generate and verify BCrypt hash for Pharmacist@123")
     void generatePharmacistHash() {
         String hash = passwordEncoder.encode("Pharmacist@123");

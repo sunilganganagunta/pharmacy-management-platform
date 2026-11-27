@@ -153,6 +153,8 @@ public class AuthService {
                 }
             } else if (requestedRole.equals("CASHIER")) {
                 role = User.Role.CASHIER;
+            } else if (requestedRole.equals("INVENTORY_MANAGER")) {
+                role = User.Role.INVENTORY_MANAGER;
             } else if (requestedRole.equals("PHARMACIST")) {
                 role = User.Role.PHARMACIST;
             } else {

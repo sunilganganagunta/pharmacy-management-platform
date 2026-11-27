@@ -10,7 +10,8 @@ public class User {
     public enum Role {
         ADMIN,
         PHARMACIST,
-        CASHIER
+        CASHIER,
+        INVENTORY_MANAGER
     }
 
     @Id

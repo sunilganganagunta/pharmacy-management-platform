@@ -26,6 +26,9 @@ public class DataInitializer implements CommandLineRunner {
     @Value("${medicore.cashier.default-password:Cashier@123}")
     private String cashierPassword;
 
+    @Value("${medicore.inventory-manager.default-password:Inventory@123}")
+    private String inventoryManagerPassword;
+
     public DataInitializer(UserRepository userRepository, PasswordEncoder passwordEncoder) {
         this.userRepository = userRepository;
         this.passwordEncoder = passwordEncoder;
@@ -87,6 +90,21 @@ public class DataInitializer implements CommandLineRunner {
             );
             userRepository.save(cashier);
             logger.info("Initialized default CASHIER user: cashier@medicore.com");
+            initializedAny = true;
+        }
+
+        // Ensure default inventory manager user exists (SEC-03 4-tier RBAC)
+        if (!userRepository.existsByUsername("inventory")) {
+            User inventoryMgr = new User(
+                    "inventory",
+                    "inventory@medicore.com",
+                    passwordEncoder.encode(inventoryManagerPassword),
+                    "Karan Patel (Inventory Manager)",
+                    "+91 98765 43213",
+                    User.Role.INVENTORY_MANAGER
+            );
+            userRepository.save(inventoryMgr);
+            logger.info("Initialized default INVENTORY_MANAGER user: inventory@medicore.com");
             initializedAny = true;
         }
 

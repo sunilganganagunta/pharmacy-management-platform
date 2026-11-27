@@ -83,7 +83,7 @@ public class MedicineController {
     }
 
     @PostMapping
-    @PreAuthorize("hasAnyRole('ADMIN', 'PHARMACIST')")
+    @PreAuthorize("hasAnyRole('ADMIN', 'PHARMACIST', 'INVENTORY_MANAGER')")
     @Operation(summary = "Add a new medicine")
     public ResponseEntity<ApiResponse<MedicineDto>> createMedicine(@Valid @RequestBody MedicineDto dto) {
         MedicineDto created = medicineService.createMedicine(dto);
@@ -91,7 +91,7 @@ public class MedicineController {
     }
 
     @PutMapping("/{id}")
-    @PreAuthorize("hasAnyRole('ADMIN', 'PHARMACIST')")
+    @PreAuthorize("hasAnyRole('ADMIN', 'PHARMACIST', 'INVENTORY_MANAGER')")
     @Operation(summary = "Update an existing medicine")
     public ResponseEntity<ApiResponse<MedicineDto>> updateMedicine(@PathVariable Long id,
                                                                    @Valid @RequestBody MedicineDto dto) {

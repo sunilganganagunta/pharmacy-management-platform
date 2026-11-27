@@ -15,7 +15,7 @@ import java.util.List;
 @RestController
 @RequestMapping("/api/suppliers")
 @Tag(name = "Suppliers", description = "Pharmaceutical vendors and distribution network partners")
-@PreAuthorize("hasAnyRole('ADMIN', 'PHARMACIST')")
+@PreAuthorize("hasAnyRole('ADMIN', 'PHARMACIST', 'INVENTORY_MANAGER')")
 public class SupplierController {
 
     private final SupplierService supplierService;

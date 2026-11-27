@@ -73,6 +73,7 @@ export const AuthProvider = ({ children }) => {
     isAdmin: user?.role === 'ADMIN',
     isPharmacist: user?.role === 'PHARMACIST' || user?.role === 'ADMIN',
     isCashier: user?.role === 'CASHIER' || user?.role === 'PHARMACIST' || user?.role === 'ADMIN',
+    isInventoryManager: user?.role === 'INVENTORY_MANAGER' || user?.role === 'ADMIN',
     role: user?.role,
   };
 
